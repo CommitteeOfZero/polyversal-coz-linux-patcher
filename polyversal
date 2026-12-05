@@ -419,7 +419,7 @@ function setup_protontricks() {
     log_info "flatpak protontricks either updated successfully or was already up-to-date"
   fi
 
-  is_flatpak=true
+  # is_flatpak=true won't return from subshell 
   [[ $ret_code != 43 ]] && ret_code=42  # return codes only go up to 255 and i'm devastated
 
   return $ret_code
@@ -561,10 +561,12 @@ function set_game() {
       exit 2 ;;
     42)
       ptx_cmd=( flatpak run "$ptx_flatpak" )
+      is_flatpak=true
       ;;
     43)
       ptx_cmd=( flatpak run "$ptx_flatpak" )
       zenity_warn "An error occurred while updating Flatpak Protontricks. The script will continue, but this may cause issues."
+      is_flatpak=true
       ;;  # no exit, just a warning
     69)  # I SAID LAUGH
       ptx_cmd=( protontricks )
