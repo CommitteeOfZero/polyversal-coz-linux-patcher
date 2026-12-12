@@ -419,7 +419,6 @@ function setup_protontricks() {
     log_info "flatpak protontricks either updated successfully or was already up-to-date"
   fi
 
-  # is_flatpak=true won't return from subshell 
   [[ $ret_code != 43 ]] && ret_code=42  # return codes only go up to 255 and i'm devastated
 
   return $ret_code
@@ -561,7 +560,7 @@ function set_game() {
       exit 2 ;;
     42)
       ptx_cmd=( flatpak run "$ptx_flatpak" )
-      is_flatpak=true
+      is_flatpak=true # $is_flatpak is set in the main shell so the protontricks flatpak gets permission to access the patch directory.  
       ;;
     43)
       ptx_cmd=( flatpak run "$ptx_flatpak" )
